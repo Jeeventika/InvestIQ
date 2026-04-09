@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
 <title>InvestIQ — Micro-Investment Advisor</title>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
@@ -113,9 +113,7 @@ input[type=range]::-webkit-slider-thumb{appearance:none;width:16px;height:16px;b
 .advisor-form-card{position:sticky;top:0;}
 .form-title{font-family:var(--font-head);font-size:0.9rem;font-weight:600;margin-bottom:1.2rem;color:var(--text1);display:flex;align-items:center;gap:7px;}
 .form-title::before{content:'';width:3px;height:13px;background:var(--accent);border-radius:2px;display:inline-block;}
-/* result column */
 .result-col{display:flex;flex-direction:column;gap:1rem;min-width:0;}
-/* recommendation header inside card */
 .rec-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:1rem;flex-wrap:wrap;gap:0.5rem;}
 .rec-badge{display:inline-flex;align-items:center;padding:0.24rem 0.7rem;border-radius:100px;font-size:0.69rem;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;white-space:nowrap;}
 .rec-badge.low{background:rgba(91,224,168,0.13);color:var(--accent2);}
@@ -123,7 +121,6 @@ input[type=range]::-webkit-slider-thumb{appearance:none;width:16px;height:16px;b
 .rec-badge.high{background:rgba(224,87,87,0.13);color:var(--accent-red);}
 .rec-title{font-family:var(--font-head);font-size:1.25rem;font-weight:700;line-height:1.2;}
 .rec-type{color:var(--accent);font-size:0.82rem;font-weight:500;margin-top:2px;}
-/* metrics */
 .metrics-row{display:grid;grid-template-columns:repeat(3,1fr);gap:0.7rem;margin-top:0.8rem;}
 .metric-card{background:var(--bg3);border-radius:11px;padding:0.85rem;text-align:center;position:relative;overflow:hidden;}
 .metric-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;}
@@ -132,14 +129,11 @@ input[type=range]::-webkit-slider-thumb{appearance:none;width:16px;height:16px;b
 .metric-card.total::before{background:var(--accent);}
 .metric-val{font-family:var(--font-head);font-size:1.1rem;font-weight:700;color:var(--text1);}
 .metric-lbl{font-size:0.66rem;color:var(--text3);text-transform:uppercase;letter-spacing:0.05em;margin-top:2px;}
-/* chart */
 .chart-legend{display:flex;gap:1rem;margin-bottom:0.5rem;font-size:0.72rem;color:var(--text3);}
 .chart-legend span{display:flex;align-items:center;gap:4px;}
 .leg-dot{width:16px;height:2px;border-radius:2px;}
-/* chart canvas needs a sized wrapper */
 .chart-wrap{position:relative;width:100%;height:200px;}
 .chart-wrap canvas{position:absolute;top:0;left:0;width:100%!important;height:100%!important;}
-/* mood */
 .mood-strip{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:0.6rem 1rem;display:flex;align-items:center;gap:0.75rem;margin-bottom:1.4rem;}
 .mood-live-dot{width:6px;height:6px;border-radius:50%;background:var(--accent2);animation:pulse 2s ease infinite;flex-shrink:0;}
 .mood-live-text{font-size:0.79rem;color:var(--text2);flex:1;line-height:1.4;}
@@ -236,14 +230,11 @@ input[type=range]::-webkit-slider-thumb{appearance:none;width:16px;height:16px;b
 .spin-hist-pill{background:var(--bg3);border-radius:8px;padding:0.35rem 0.7rem;font-size:0.78rem;color:var(--text2);}
 
 /* ════════════════════════════════════
-   PAGE 7 — AI CHAT  (fixed layout)
+   PAGE 7 — AI CHAT (fixed layout)
 ════════════════════════════════════ */
-/* The page itself is a fixed flex column — topbar + page-body + bottom-nav
-   page-body gets display:flex so we can make the chat fill remaining height */
 #pg-6 .page-body{display:flex;flex-direction:column;}
 .chat-page-inner{flex:1;display:flex;flex-direction:column;min-height:0;max-width:780px;width:100%;margin:0 auto;padding:1.8rem 2rem 1.2rem;}
 .chat-intro{flex-shrink:0;margin-bottom:1.2rem;}
-/* chat box fills remaining vertical space */
 .chat-box{flex:1;min-height:0;background:var(--card-bg);border:1px solid var(--card-border);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;}
 .chat-hdr{background:var(--bg3);padding:0.9rem 1.3rem;display:flex;align-items:center;gap:9px;border-bottom:1px solid var(--border);flex-shrink:0;}
 .chat-hdr-dot{width:7px;height:7px;border-radius:50%;background:var(--accent2);animation:pulse 2s ease infinite;}
@@ -300,13 +291,85 @@ input[type=range]::-webkit-slider-thumb{appearance:none;width:16px;height:16px;b
 .lcard-expand strong{font-weight:500;}
 .learn-card.open .lcard-expand{display:block;}
 
+/* ════════════════════════════════════
+   PAGE 9 — DAILY TRACKER
+════════════════════════════════════ */
+/* Streak bar at top */
+.dt-streak-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:0.7rem;margin-bottom:1.4rem;}
+.dt-stat-card{background:var(--card-bg);border:1px solid var(--card-border);border-radius:14px;padding:1rem;text-align:center;position:relative;overflow:hidden;}
+.dt-stat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;}
+.dt-stat-card.streak-cur::before{background:linear-gradient(90deg,var(--accent3),#FF8C42);}
+.dt-stat-card.streak-best::before{background:linear-gradient(90deg,var(--accent),#9B8BF0);}
+.dt-stat-card.money-saved::before{background:linear-gradient(90deg,var(--accent2),#38C9C9);}
+.dt-stat-card.progress::before{background:linear-gradient(90deg,#E05757,var(--accent3));}
+.dt-stat-val{font-family:var(--font-head);font-size:1.5rem;font-weight:800;color:var(--text1);letter-spacing:-0.03em;}
+.dt-stat-lbl{font-size:0.64rem;color:var(--text3);text-transform:uppercase;letter-spacing:0.06em;margin-top:2px;}
+.dt-stat-icon{font-size:1rem;margin-bottom:3px;}
+/* Motivation message */
+.dt-motivation{background:linear-gradient(135deg,rgba(124,110,230,0.1),rgba(91,224,168,0.07));border:1px solid rgba(124,110,230,0.18);border-radius:12px;padding:0.7rem 1.1rem;font-size:0.84rem;color:var(--text1);margin-bottom:1.2rem;display:flex;align-items:center;gap:8px;animation:fadeUp 0.4s ease both;line-height:1.45;}
+/* Badge row */
+.dt-badges{display:flex;gap:0.6rem;flex-wrap:wrap;margin-bottom:1.4rem;}
+.dt-badge{display:inline-flex;align-items:center;gap:5px;padding:0.28rem 0.8rem;border-radius:100px;font-size:0.7rem;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;border:1px solid;opacity:0.38;transition:opacity 0.3s,transform 0.3s;}
+.dt-badge.earned{opacity:1;transform:scale(1.04);}
+.dt-badge.beginner{background:rgba(91,224,168,0.12);border-color:var(--accent2);color:var(--accent2);}
+.dt-badge.consistent{background:rgba(124,110,230,0.12);border-color:var(--accent);color:#B5AEFF;}
+.dt-badge.master{background:rgba(245,185,66,0.12);border-color:var(--accent3);color:var(--accent3);}
+/* Layout */
+.dt-layout{display:grid;grid-template-columns:280px 1fr;gap:1.6rem;align-items:start;}
+/* Config panel */
+.dt-config{position:sticky;top:0;}
+/* Progress bar */
+.dt-prog-wrap{margin-top:0.6rem;}
+.dt-prog-label{display:flex;justify-content:space-between;font-size:0.7rem;color:var(--text3);margin-bottom:4px;}
+.dt-prog-track{height:6px;background:var(--bg4);border-radius:100px;overflow:hidden;}
+.dt-prog-fill{height:100%;border-radius:100px;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width 0.6s ease;}
+/* Calendar grid */
+.cal-header{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:6px;}
+.cal-day-name{text-align:center;font-size:0.62rem;color:var(--text3);font-weight:600;text-transform:uppercase;letter-spacing:0.05em;padding:0.3rem 0;}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;}
+.cal-day{aspect-ratio:1;border-radius:10px;border:1px solid var(--border);background:var(--bg3);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;transition:all 0.22s;position:relative;font-size:0.8rem;font-weight:600;color:var(--text2);user-select:none;}
+.cal-day:hover:not(.cal-day-empty):not(.cal-day-future){border-color:var(--accent);color:var(--text1);transform:translateY(-1px);}
+.cal-day.cal-day-empty{background:transparent;border-color:transparent;cursor:default;}
+.cal-day.cal-day-future{opacity:0.35;cursor:not-allowed;}
+.cal-day.cal-day-today{border-color:var(--accent);color:var(--accent);font-weight:700;}
+.cal-day.cal-day-today::after{content:'';position:absolute;bottom:4px;width:4px;height:4px;border-radius:50%;background:var(--accent);}
+.cal-day.cal-day-success{background:rgba(91,224,168,0.15);border-color:var(--accent2);color:var(--accent2);}
+.cal-day.cal-day-success::before{content:'✓';position:absolute;top:2px;right:4px;font-size:0.56rem;color:var(--accent2);font-weight:700;}
+.cal-day.cal-day-success:hover{box-shadow:0 0 12px rgba(91,224,168,0.35);}
+/* Green glow animation for success */
+@keyframes dayGlow{0%{box-shadow:0 0 0 rgba(91,224,168,0);}50%{box-shadow:0 0 18px rgba(91,224,168,0.6);}100%{box-shadow:0 0 8px rgba(91,224,168,0.25);}}
+.cal-day.cal-day-success.just-marked{animation:dayGlow 0.7s ease forwards;}
+.cal-day.cal-day-missed{background:rgba(224,87,87,0.12);border-color:var(--accent-red);color:var(--accent-red);}
+.cal-day.cal-day-missed::before{content:'✗';position:absolute;top:2px;right:4px;font-size:0.56rem;color:var(--accent-red);font-weight:700;}
+/* Modal */
+.dt-modal-overlay{position:fixed;inset:0;background:rgba(8,8,15,0.82);backdrop-filter:blur(8px);z-index:100;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity 0.25s;}
+.dt-modal-overlay.open{opacity:1;pointer-events:all;}
+.dt-modal{background:var(--bg2);border:1px solid var(--card-border);border-radius:22px;padding:2rem;max-width:380px;width:90%;text-align:center;transform:scale(0.92);transition:transform 0.28s cubic-bezier(0.34,1.56,0.64,1);box-shadow:0 24px 60px rgba(0,0,0,0.5);}
+.dt-modal-overlay.open .dt-modal{transform:scale(1);}
+.dt-modal-date{font-size:0.7rem;color:var(--text3);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.5rem;}
+.dt-modal-q{font-family:var(--font-head);font-size:1.15rem;font-weight:700;color:var(--text1);margin-bottom:0.4rem;line-height:1.3;}
+.dt-modal-amount{font-size:0.85rem;color:var(--text2);margin-bottom:1.6rem;}
+.dt-modal-btns{display:grid;grid-template-columns:1fr 1fr;gap:0.7rem;}
+.dt-modal-btn{padding:0.75rem;border-radius:12px;border:none;font-family:var(--font-head);font-size:0.88rem;font-weight:700;cursor:pointer;transition:all 0.2s;letter-spacing:0.01em;}
+.dt-modal-btn.success{background:linear-gradient(135deg,rgba(91,224,168,0.2),rgba(91,224,168,0.1));border:1px solid var(--accent2);color:var(--accent2);}
+.dt-modal-btn.success:hover{background:rgba(91,224,168,0.25);transform:translateY(-1px);}
+.dt-modal-btn.missed{background:linear-gradient(135deg,rgba(224,87,87,0.15),rgba(224,87,87,0.08));border:1px solid var(--accent-red);color:var(--accent-red);}
+.dt-modal-btn.missed:hover{background:rgba(224,87,87,0.2);transform:translateY(-1px);}
+/* Month label in calendar */
+.cal-month-label{font-family:var(--font-head);font-size:0.85rem;font-weight:600;color:var(--text2);margin-bottom:0.7rem;display:flex;align-items:center;gap:6px;}
+.cal-month-label span{font-size:0.65rem;color:var(--text3);font-weight:400;}
+/* Confetti */
+@keyframes confettiFall{0%{transform:translateY(-20px) rotate(0deg);opacity:1;}100%{transform:translateY(100vh) rotate(720deg);opacity:0;}}
+.confetti-piece{position:fixed;width:8px;height:8px;border-radius:2px;animation:confettiFall 2.2s ease-in forwards;pointer-events:none;z-index:9999;}
+
 @media(max-width:820px){
-  .advisor-layout,.sim-layout,.streak-layout,.spin-layout,.behavior-grid{grid-template-columns:1fr;}
-  .advisor-form-card,.sim-form-card{position:static;}
+  .advisor-layout,.sim-layout,.streak-layout,.spin-layout,.behavior-grid,.dt-layout{grid-template-columns:1fr;}
+  .advisor-form-card,.sim-form-card,.dt-config{position:static;}
   .page-cards{grid-template-columns:repeat(3,1fr);}
   .learn-grid{grid-template-columns:1fr;}
   .wrap{padding:1.5rem 1.2rem 1.2rem;}
   .stats-row{gap:1.8rem;}
+  .dt-streak-bar{grid-template-columns:repeat(2,1fr);}
 }
 </style>
 </head>
@@ -334,11 +397,13 @@ input[type=range]::-webkit-slider-thumb{appearance:none;width:16px;height:16px;b
         <div class="page-card" onclick="goTo(4)"><div class="page-card-icon">🏆</div><div class="page-card-title">Streak</div><div class="page-card-sub">Milestone badges</div></div>
         <div class="page-card" onclick="goTo(5)"><div class="page-card-icon">🎲</div><div class="page-card-title">Spin</div><div class="page-card-sub">Challenges</div></div>
         <div class="page-card" onclick="goTo(6)"><div class="page-card-icon">💬</div><div class="page-card-title">AI Chat</div><div class="page-card-sub">Ask anything</div></div>
+        <div class="page-card" onclick="goTo(7)"><div class="page-card-icon">📘</div><div class="page-card-title">Learn</div><div class="page-card-sub">Understand first</div></div>
+        <div class="page-card" onclick="goTo(8)"><div class="page-card-icon">📅</div><div class="page-card-title">Daily Tracker</div><div class="page-card-sub">Build the habit</div></div>
       </div>
       <button class="start-btn" onclick="goTo(1)">Start Investing Smart →</button>
       <div class="stats-row">
         <div class="stat"><div class="stat-num">₹100</div><div class="stat-label">Minimum Start</div></div>
-        <div class="stat"><div class="stat-num">7 Tools</div><div class="stat-label">All-in-One</div></div>
+        <div class="stat"><div class="stat-num">8 Tools</div><div class="stat-label">All-in-One</div></div>
         <div class="stat"><div class="stat-num">0%</div><div class="stat-label">Knowledge Needed</div></div>
         <div class="stat"><div class="stat-num">Safe</div><div class="stat-label">Beginner-First</div></div>
       </div>
@@ -346,7 +411,7 @@ input[type=range]::-webkit-slider-thumb{appearance:none;width:16px;height:16px;b
   </div>
   <div class="bottom-nav">
     <button class="nav-btn" disabled>← Back</button>
-    <span class="nav-center">1 of 8</span>
+    <span class="nav-center">1 of 9</span>
     <button class="nav-btn primary" onclick="goTo(1)">AI Advisor →</button>
   </div>
 </div>
@@ -368,9 +433,7 @@ input[type=range]::-webkit-slider-thumb{appearance:none;width:16px;height:16px;b
       <div class="section-tag">⚡ AI Investment Advisor</div>
       <h2 class="section-title">Get your personalized plan</h2>
       <p class="section-sub">Enter your budget, risk, and goal — AI picks the best option and shows growth.</p>
-
       <div class="advisor-layout">
-        <!-- FORM -->
         <div class="card advisor-form-card">
           <p class="form-title">Your Details</p>
           <div class="form-group">
@@ -381,9 +444,9 @@ input[type=range]::-webkit-slider-thumb{appearance:none;width:16px;height:16px;b
           <div class="form-group">
             <label class="form-label">Risk Appetite</label>
             <div class="risk-pills">
-              <button class="risk-pill low active" data-risk="low"    onclick="selectRisk(this)">🟢 Low</button>
-              <button class="risk-pill med"        data-risk="medium" onclick="selectRisk(this)">🟡 Medium</button>
-              <button class="risk-pill high"       data-risk="high"   onclick="selectRisk(this)">🔴 High</button>
+              <button class="risk-pill low active" data-risk="low" onclick="selectRisk(this)">🟢 Low</button>
+              <button class="risk-pill med" data-risk="medium" onclick="selectRisk(this)">🟡 Medium</button>
+              <button class="risk-pill high" data-risk="high" onclick="selectRisk(this)">🔴 High</button>
             </div>
           </div>
           <div class="form-group">
@@ -403,15 +466,12 @@ input[type=range]::-webkit-slider-thumb{appearance:none;width:16px;height:16px;b
           </div>
           <button class="big-btn" id="analyzeBtn" onclick="analyze()">Analyze My Investment →</button>
         </div>
-
-        <!-- RESULTS -->
         <div class="result-col">
-          <!-- rec + metrics -->
           <div class="card">
             <div class="rec-header">
               <div>
                 <div class="rec-title" id="recTitle">SIP – Debt Mutual Fund</div>
-                <div class="rec-type"  id="recType">Systematic Investment Plan</div>
+                <div class="rec-type" id="recType">Systematic Investment Plan</div>
               </div>
               <span class="rec-badge low" id="riskBadge">🟢 Low Risk</span>
             </div>
@@ -421,7 +481,6 @@ input[type=range]::-webkit-slider-thumb{appearance:none;width:16px;height:16px;b
               <div class="metric-card total"><div class="metric-val" id="mTotal">—</div><div class="metric-lbl">Final Value</div></div>
             </div>
           </div>
-          <!-- chart -->
           <div class="card">
             <div class="chart-legend">
               <span><span class="leg-dot" id="legendDot" style="background:var(--accent2)"></span>Portfolio</span>
@@ -429,7 +488,6 @@ input[type=range]::-webkit-slider-thumb{appearance:none;width:16px;height:16px;b
             </div>
             <div class="chart-wrap"><canvas id="growthChart"></canvas></div>
           </div>
-          <!-- insight -->
           <div class="card" id="insightBox">
             <div style="color:var(--text3);font-size:0.84rem;text-align:center;padding:0.4rem 0;">← Fill your details and click <strong style="color:var(--text2)">Analyze</strong> to get your AI recommendation.</div>
           </div>
@@ -439,7 +497,7 @@ input[type=range]::-webkit-slider-thumb{appearance:none;width:16px;height:16px;b
   </div>
   <div class="bottom-nav">
     <button class="nav-btn" onclick="goTo(0)">← Home</button>
-    <span class="nav-center">2 of 8</span>
+    <span class="nav-center">2 of 9</span>
     <button class="nav-btn primary" onclick="goTo(2)">Behavior →</button>
   </div>
 </div>
@@ -475,7 +533,7 @@ input[type=range]::-webkit-slider-thumb{appearance:none;width:16px;height:16px;b
   </div>
   <div class="bottom-nav">
     <button class="nav-btn" onclick="goTo(1)">← Advisor</button>
-    <span class="nav-center">3 of 8</span>
+    <span class="nav-center">3 of 9</span>
     <button class="nav-btn primary" onclick="goTo(3)">Simulator →</button>
   </div>
 </div>
@@ -498,8 +556,8 @@ input[type=range]::-webkit-slider-thumb{appearance:none;width:16px;height:16px;b
           <div class="form-group">
             <label class="form-label">Mode</label>
             <div class="toggle-row">
-              <button class="toggle-btn active" id="modeDaily"   onclick="setMode('daily')">Daily ₹/day</button>
-              <button class="toggle-btn"        id="modeMonthly" onclick="setMode('monthly')">Monthly ₹/mo</button>
+              <button class="toggle-btn active" id="modeDaily" onclick="setMode('daily')">Daily ₹/day</button>
+              <button class="toggle-btn" id="modeMonthly" onclick="setMode('monthly')">Monthly ₹/mo</button>
             </div>
           </div>
           <div class="form-group">
@@ -515,9 +573,9 @@ input[type=range]::-webkit-slider-thumb{appearance:none;width:16px;height:16px;b
           <div class="form-group">
             <label class="form-label">Toggle Risk Levels</label>
             <div class="sim-risk-cards">
-              <div class="sim-rcard on" id="sc-low"    onclick="toggleRisk('low')"><div class="sim-rcard-lbl">Low</div><div class="sim-rcard-val" id="sv-low">—</div><div class="sim-rcard-pct">7%</div></div>
+              <div class="sim-rcard on" id="sc-low" onclick="toggleRisk('low')"><div class="sim-rcard-lbl">Low</div><div class="sim-rcard-val" id="sv-low">—</div><div class="sim-rcard-pct">7%</div></div>
               <div class="sim-rcard on" id="sc-medium" onclick="toggleRisk('medium')"><div class="sim-rcard-lbl">Medium</div><div class="sim-rcard-val" id="sv-medium">—</div><div class="sim-rcard-pct" style="color:var(--accent3)">11%</div></div>
-              <div class="sim-rcard on" id="sc-high"   onclick="toggleRisk('high')"><div class="sim-rcard-lbl">High</div><div class="sim-rcard-val" id="sv-high">—</div><div class="sim-rcard-pct" style="color:var(--accent-red)">15%</div></div>
+              <div class="sim-rcard on" id="sc-high" onclick="toggleRisk('high')"><div class="sim-rcard-lbl">High</div><div class="sim-rcard-val" id="sv-high">—</div><div class="sim-rcard-pct" style="color:var(--accent-red)">15%</div></div>
             </div>
           </div>
         </div>
@@ -533,7 +591,7 @@ input[type=range]::-webkit-slider-thumb{appearance:none;width:16px;height:16px;b
   </div>
   <div class="bottom-nav">
     <button class="nav-btn" onclick="goTo(2)">← Behavior</button>
-    <span class="nav-center">4 of 8</span>
+    <span class="nav-center">4 of 9</span>
     <button class="nav-btn primary" onclick="goTo(4)">Savings Streak →</button>
   </div>
 </div>
@@ -562,9 +620,9 @@ input[type=range]::-webkit-slider-thumb{appearance:none;width:16px;height:16px;b
             <div class="form-group">
               <label class="form-label">Annual Return Rate</label>
               <div class="toggle-row">
-                <button class="toggle-btn active" id="sr-8"  onclick="setStreakRate(0.08,this)">8% Safe</button>
-                <button class="toggle-btn"        id="sr-11" onclick="setStreakRate(0.11,this)">11% Balanced</button>
-                <button class="toggle-btn"        id="sr-15" onclick="setStreakRate(0.15,this)">15% Bold</button>
+                <button class="toggle-btn active" id="sr-8" onclick="setStreakRate(0.08,this)">8% Safe</button>
+                <button class="toggle-btn" id="sr-11" onclick="setStreakRate(0.11,this)">11% Balanced</button>
+                <button class="toggle-btn" id="sr-15" onclick="setStreakRate(0.15,this)">15% Bold</button>
               </div>
             </div>
           </div>
@@ -579,7 +637,7 @@ input[type=range]::-webkit-slider-thumb{appearance:none;width:16px;height:16px;b
   </div>
   <div class="bottom-nav">
     <button class="nav-btn" onclick="goTo(3)">← Simulator</button>
-    <span class="nav-center">5 of 8</span>
+    <span class="nav-center">5 of 9</span>
     <button class="nav-btn primary" onclick="goTo(5)">Spin the Wheel →</button>
   </div>
 </div>
@@ -618,7 +676,7 @@ input[type=range]::-webkit-slider-thumb{appearance:none;width:16px;height:16px;b
   </div>
   <div class="bottom-nav">
     <button class="nav-btn" onclick="goTo(4)">← Streak</button>
-    <span class="nav-center">6 of 8</span>
+    <span class="nav-center">6 of 9</span>
     <button class="nav-btn primary" onclick="goTo(6)">AI Chat →</button>
   </div>
 </div>
@@ -630,7 +688,6 @@ input[type=range]::-webkit-slider-thumb{appearance:none;width:16px;height:16px;b
     <div class="page-dots" id="dots-6"></div>
     <span class="page-label">AI Chat</span>
   </div>
-  <!-- page-body is flex column for this page so chat fills height -->
   <div class="page-body">
     <div class="chat-page-inner">
       <div class="chat-intro">
@@ -666,7 +723,7 @@ input[type=range]::-webkit-slider-thumb{appearance:none;width:16px;height:16px;b
   </div>
   <div class="bottom-nav">
     <button class="nav-btn" onclick="goTo(5)">← Spin</button>
-    <span class="nav-center">7 of 8</span>
+    <span class="nav-center">7 of 9</span>
     <button class="nav-btn primary" onclick="goTo(7)">Learn →</button>
   </div>
 </div>
@@ -712,246 +769,815 @@ input[type=range]::-webkit-slider-thumb{appearance:none;width:16px;height:16px;b
       <div style="text-align:center;margin-top:2rem;padding-bottom:1rem;">
         <p style="color:var(--text3);font-size:0.77rem;">InvestIQ — Built for students, by students. Not SEBI-registered. Educational only.</p>
       </div>
+      <!-- Navigation to Daily Tracker -->
+      <div style="text-align:center;margin-top:1rem;padding-bottom:2rem;">
+        <button class="big-btn" style="max-width:320px;margin:0 auto;" onclick="goTo(8)">📅 Try Daily Tracker →</button>
+      </div>
     </div>
   </div>
   <div class="bottom-nav">
     <button class="nav-btn" onclick="goTo(6)">← AI Chat</button>
-    <span class="nav-center">8 of 8</span>
+    <span class="nav-center">8 of 9</span>
+    <button class="nav-btn primary" onclick="goTo(8)">📅 Daily Tracker →</button>
+  </div>
+</div>
+
+<!-- ══════════════ PAGE 9: DAILY TRACKER ══════════════ -->
+<div class="page" id="pg-8">
+  <div class="topbar">
+    <button class="logo" onclick="goTo(0)"><span class="logo-dot"></span>InvestIQ</button>
+    <div class="page-dots" id="dots-8"></div>
+    <span class="page-label">Daily Tracker</span>
+  </div>
+  <div class="page-body">
+    <div class="wrap">
+      <div class="section-tag">📅 Daily Investment Tracker</div>
+      <h2 class="section-title">Build your daily habit</h2>
+      <p class="section-sub">Track your investment streaks day by day — consistency is the real superpower.</p>
+
+      <!-- Streak stats bar -->
+      <div class="dt-streak-bar" id="dtStreakBar">
+        <div class="dt-stat-card streak-cur">
+          <div class="dt-stat-icon">🔥</div>
+          <div class="dt-stat-val" id="dtCurStreak">0</div>
+          <div class="dt-stat-lbl">Current Streak</div>
+        </div>
+        <div class="dt-stat-card streak-best">
+          <div class="dt-stat-icon">🏆</div>
+          <div class="dt-stat-val" id="dtBestStreak">0</div>
+          <div class="dt-stat-lbl">Longest Streak</div>
+        </div>
+        <div class="dt-stat-card money-saved">
+          <div class="dt-stat-icon">💰</div>
+          <div class="dt-stat-val" id="dtMoneySaved">₹0</div>
+          <div class="dt-stat-lbl">Total Saved</div>
+        </div>
+        <div class="dt-stat-card progress">
+          <div class="dt-stat-icon">📊</div>
+          <div class="dt-stat-val" id="dtCompletePct">0%</div>
+          <div class="dt-stat-lbl">Completed</div>
+        </div>
+      </div>
+
+      <!-- Motivation message -->
+      <div class="dt-motivation" id="dtMotivation">
+        <span>✨</span>
+        <span id="dtMotivationText">Set your daily amount and date range below, then save your plan to start tracking!</span>
+      </div>
+
+      <!-- Milestone badges -->
+      <div class="dt-badges">
+        <div class="dt-badge beginner" id="badge-beginner">🌱 Beginner · 3 days</div>
+        <div class="dt-badge consistent" id="badge-consistent">🚀 Consistent · 7 days</div>
+        <div class="dt-badge master" id="badge-master">👑 Master · 30 days</div>
+      </div>
+
+      <!-- Main layout: config + calendar -->
+      <div class="dt-layout">
+        <!-- Config panel -->
+        <div class="card dt-config">
+          <p class="form-title">Your Daily Plan</p>
+          <div class="form-group">
+            <label class="form-label">Daily Investment Amount</label>
+            <div class="range-wrap">
+              <span class="range-val" id="dtAmtVal">₹50</span>
+              <input type="range" id="dtAmt" min="1" max="1000" step="1" value="50">
+            </div>
+            <div class="range-labels"><span>₹1</span><span>₹1000</span></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Start Date</label>
+            <input type="date" class="form-input" id="dtStartDate">
+          </div>
+          <div class="form-group">
+            <label class="form-label">End Date</label>
+            <input type="date" class="form-input" id="dtEndDate">
+          </div>
+          <!-- Progress bar -->
+          <div class="dt-prog-wrap">
+            <div class="dt-prog-label">
+              <span>Progress</span>
+              <span id="dtProgText">0 / 0 days</span>
+            </div>
+            <div class="dt-prog-track">
+              <div class="dt-prog-fill" id="dtProgFill" style="width:0%"></div>
+            </div>
+          </div>
+          <button class="big-btn" style="margin-top:1rem;" onclick="dtSavePlan()">💾 Save Plan</button>
+          <button class="big-btn" style="margin-top:0.5rem;background:var(--bg3);border:1px solid var(--border2);color:var(--text2);" onclick="dtResetPlan()">🔄 Reset Plan</button>
+        </div>
+
+        <!-- Calendar section -->
+        <div>
+          <div id="dtCalendarContainer">
+            <div style="color:var(--text3);font-size:0.84rem;padding:1rem 0;">Set your plan and click <strong style="color:var(--text2)">Save Plan</strong> to generate your calendar.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="bottom-nav">
+    <button class="nav-btn" onclick="goTo(7)">← Learn</button>
+    <span class="nav-center">9 of 9</span>
     <button class="nav-btn primary" onclick="goTo(0)">🏠 Home</button>
   </div>
 </div>
 
+<!-- ══════════════ DAILY TRACKER MODAL ══════════════ -->
+<div class="dt-modal-overlay" id="dtModalOverlay" onclick="dtCloseModal(event)">
+  <div class="dt-modal" id="dtModal">
+    <div class="dt-modal-date" id="dtModalDate">April 9, 2026</div>
+    <div class="dt-modal-q">Did you invest today?</div>
+    <div class="dt-modal-amount" id="dtModalAmt">₹50 planned for today</div>
+    <div class="dt-modal-btns">
+      <button class="dt-modal-btn success" onclick="dtMarkDay('success')">✔ On Track</button>
+      <button class="dt-modal-btn missed" onclick="dtMarkDay('missed')">❌ Missed Today</button>
+    </div>
+  </div>
+</div>
+
 <script>
-/* ══ PAGE NAV ══ */
-const TOTAL=8, LABELS=['Home','Advisor','Behavior','Simulator','Streak','Spin','AI Chat','Learn'];
-let currentPage=0;
-function buildDots(){for(let p=0;p<TOTAL;p++){const c=document.getElementById('dots-'+p);if(!c)continue;c.innerHTML='';for(let i=0;i<TOTAL;i++){const d=document.createElement('div');d.className='pdot'+(i===p?' active':i<p?' done':'');d.title=LABELS[i];d.onclick=()=>goTo(i);c.appendChild(d);}}}
-function goTo(n){
-  if(n===currentPage)return;
-  document.getElementById('pg-'+currentPage).classList.remove('active');
-  currentPage=n;
-  const pg=document.getElementById('pg-'+currentPage);
+/* ══════════════════════════════════════
+   PAGE NAVIGATION SYSTEM
+══════════════════════════════════════ */
+const TOTAL = 9;
+const LABELS = ['Home','Advisor','Behavior','Simulator','Streak','Spin','AI Chat','Learn','Daily Tracker'];
+let currentPage = 0;
+
+/* Build dot indicators for all pages */
+function buildDots() {
+  for (let p = 0; p < TOTAL; p++) {
+    const c = document.getElementById('dots-' + p);
+    if (!c) continue;
+    c.innerHTML = '';
+    for (let i = 0; i < TOTAL; i++) {
+      const d = document.createElement('div');
+      d.className = 'pdot' + (i === p ? ' active' : i < p ? ' done' : '');
+      d.title = LABELS[i];
+      d.onclick = () => goTo(i);
+      c.appendChild(d);
+    }
+  }
+}
+
+/* Navigate to a page by index */
+function goTo(n) {
+  if (n === currentPage) return;
+  document.getElementById('pg-' + currentPage).classList.remove('active');
+  currentPage = n;
+  const pg = document.getElementById('pg-' + currentPage);
   pg.classList.add('active');
-  const pb=pg.querySelector('.page-body');if(pb)pb.scrollTop=0;
-  if(n===1&&!moodLoaded)loadMood();
-  if(n===3)runSim();
-  if(n===4)buildStreak();
-  if(n===5)drawWheel();
+  const pb = pg.querySelector('.page-body');
+  if (pb) pb.scrollTop = 0;
+  /* Trigger page-specific inits */
+  if (n === 1 && !moodLoaded) loadMood();
+  if (n === 3) runSim();
+  if (n === 4) buildStreak();
+  if (n === 5) drawWheel();
+  if (n === 8) dtInit();
 }
 buildDots();
 
-/* ══ ADVISOR ══ */
-let selectedRisk='low',growthChart=null,chatContext='';
-document.getElementById('budget').addEventListener('input',function(){document.getElementById('budgetVal').textContent='₹'+this.value;});
-document.getElementById('years').addEventListener('input',function(){const y=parseInt(this.value);document.getElementById('yearsVal').textContent=y+(y===1?' yr':' yrs');});
-function selectRisk(el){document.querySelectorAll('.risk-pill').forEach(p=>p.classList.remove('active'));el.classList.add('active');selectedRisk=el.dataset.risk;}
-function sipFV(monthly,months,rate){const mr=rate/12;if(!mr)return monthly*months;return monthly*((Math.pow(1+mr,months)-1)/mr)*(1+mr);}
-
-function buildChart(monthly,years,rate){
-  const labels=[],values=[],invested=[],months=years*12;
-  for(let m=1;m<=months;m++){if(m%3===0||m===1||m===months){labels.push('M'+m);values.push(Math.round(sipFV(monthly,m,rate)));invested.push(monthly*m);}}
-  const clr={low:{l:'#5BE0A8',f:'rgba(91,224,168,0.09)'},medium:{l:'#F5B942',f:'rgba(245,185,66,0.09)'},high:{l:'#E05757',f:'rgba(224,87,87,0.09)'}};
-  const c=clr[selectedRisk];
-  document.getElementById('legendDot').style.background=c.l;
-  if(growthChart)growthChart.destroy();
-  const canvas=document.getElementById('growthChart');
-  growthChart=new Chart(canvas,{
-    type:'line',
-    data:{labels,datasets:[
-      {data:values,borderColor:c.l,backgroundColor:c.f,fill:true,tension:0.4,pointRadius:0,borderWidth:2.5},
-      {data:invested,borderColor:'rgba(255,255,255,0.16)',fill:false,tension:0,pointRadius:0,borderDash:[5,4],borderWidth:1.5}
+/* ══════════════════════════════════════
+   AI ADVISOR (PAGE 2)
+══════════════════════════════════════ */
+let selectedRisk = 'low', growthChart = null, chatContext = '';
+document.getElementById('budget').addEventListener('input', function() {
+  document.getElementById('budgetVal').textContent = '₹' + this.value;
+});
+document.getElementById('years').addEventListener('input', function() {
+  const y = parseInt(this.value);
+  document.getElementById('yearsVal').textContent = y + (y === 1 ? ' yr' : ' yrs');
+});
+function selectRisk(el) {
+  document.querySelectorAll('.risk-pill').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+  selectedRisk = el.dataset.risk;
+}
+function sipFV(monthly, months, rate) {
+  const mr = rate / 12;
+  if (!mr) return monthly * months;
+  return monthly * ((Math.pow(1 + mr, months) - 1) / mr) * (1 + mr);
+}
+function buildChart(monthly, years, rate) {
+  const labels = [], values = [], invested = [], months = years * 12;
+  for (let m = 1; m <= months; m++) {
+    if (m % 3 === 0 || m === 1 || m === months) {
+      labels.push('M' + m);
+      values.push(Math.round(sipFV(monthly, m, rate)));
+      invested.push(monthly * m);
+    }
+  }
+  const clr = { low: { l: '#5BE0A8', f: 'rgba(91,224,168,0.09)' }, medium: { l: '#F5B942', f: 'rgba(245,185,66,0.09)' }, high: { l: '#E05757', f: 'rgba(224,87,87,0.09)' } };
+  const c = clr[selectedRisk];
+  document.getElementById('legendDot').style.background = c.l;
+  if (growthChart) growthChart.destroy();
+  const canvas = document.getElementById('growthChart');
+  growthChart = new Chart(canvas, {
+    type: 'line',
+    data: { labels, datasets: [
+      { data: values, borderColor: c.l, backgroundColor: c.f, fill: true, tension: 0.4, pointRadius: 0, borderWidth: 2.5 },
+      { data: invested, borderColor: 'rgba(255,255,255,0.16)', fill: false, tension: 0, pointRadius: 0, borderDash: [5, 4], borderWidth: 1.5 }
     ]},
-    options:{
-      responsive:true,maintainAspectRatio:false,
-      plugins:{legend:{display:false},tooltip:{backgroundColor:'#161620',titleColor:'#F0EFF8',bodyColor:'#9A99B0',borderColor:'rgba(255,255,255,0.07)',borderWidth:1,callbacks:{label:ctx=>' ₹'+ctx.raw.toLocaleString()}}},
-      scales:{
-        x:{grid:{color:'rgba(255,255,255,0.03)'},ticks:{color:'#52516A',font:{size:10},maxTicksLimit:8}},
-        y:{grid:{color:'rgba(255,255,255,0.03)'},ticks:{color:'#52516A',font:{size:10},callback:v=>'₹'+(v>=1000?(v/1000).toFixed(1)+'k':v)}}
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false }, tooltip: { backgroundColor: '#161620', titleColor: '#F0EFF8', bodyColor: '#9A99B0', borderColor: 'rgba(255,255,255,0.07)', borderWidth: 1, callbacks: { label: ctx => ' ₹' + ctx.raw.toLocaleString() }}},
+      scales: {
+        x: { grid: { color: 'rgba(255,255,255,0.03)' }, ticks: { color: '#52516A', font: { size: 10 }, maxTicksLimit: 8 }},
+        y: { grid: { color: 'rgba(255,255,255,0.03)' }, ticks: { color: '#52516A', font: { size: 10 }, callback: v => '₹' + (v >= 1000 ? (v / 1000).toFixed(1) + 'k' : v) }}
       }
     }
   });
 }
-
-async function analyze(){
-  const monthly=parseInt(document.getElementById('budget').value),years=parseInt(document.getElementById('years').value),goal=document.getElementById('goal').value,risk=selectedRisk;
-  const btn=document.getElementById('analyzeBtn');btn.classList.add('loading');btn.textContent='AI is thinking...';
-  const ib=document.getElementById('insightBox');
-  ib.innerHTML=`<div class="ai-loading"><div class="ai-spinner"></div> Analyzing your profile...</div>`;
-  ['mInvested','mReturns','mTotal'].forEach(id=>document.getElementById(id).textContent='—');
-  const prompt=`You are a micro-investment advisor for Indian students. Respond ONLY with valid JSON, no markdown. Student: ₹${monthly}/month, ${risk} risk, goal:${goal}, ${years}yr. JSON:{"recommendation":"short name","type":"full type","annualReturnRate":0.07,"riskLevel":"low","insight":"2-3 beginner sentences","tip":"one action tip"} Rules: decimal rate; riskLevel low/medium/high; low→0.06-0.08; medium→0.09-0.12; high→0.12-0.16`;
-  try{
-    const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:600,messages:[{role:'user',content:prompt}]})});
-    const data=await res.json();
-    const r=JSON.parse(data.content.map(i=>i.text||'').join('').replace(/```json|```/g,'').trim());
-    const rate=r.annualReturnRate||0.07,months=years*12,total=sipFV(monthly,months,rate),inv=monthly*months;
-    document.getElementById('recTitle').textContent=r.recommendation||'SIP – Mutual Fund';
-    document.getElementById('recType').textContent=r.type||'Systematic Investment Plan';
-    const badge=document.getElementById('riskBadge'),rm={low:['🟢 Low Risk','low'],medium:['🟡 Medium Risk','med'],high:['🔴 High Risk','high']};
-    const[bt,bc]=rm[r.riskLevel]||rm['low'];badge.textContent=bt;badge.className='rec-badge '+bc;
-    document.getElementById('mInvested').textContent='₹'+Math.round(inv).toLocaleString();
-    document.getElementById('mReturns').textContent='₹'+Math.round(total-inv).toLocaleString();
-    document.getElementById('mTotal').textContent='₹'+Math.round(total).toLocaleString();
-    ib.innerHTML=`<span class="ai-tag">✦ AI Analysis</span><strong style="color:var(--accent)">💡 Why this?</strong><br>${r.insight}<br><br><strong style="color:var(--accent2)">🚀 Next step:</strong> ${r.tip}`;
-    buildChart(monthly,years,rate);
-    chatContext=`${r.recommendation} for ₹${monthly}/month, ${risk} risk, goal:${goal}, ${years}yr. ${r.insight}`;
-  }catch(e){
-    const rate=risk==='low'?0.07:risk==='medium'?0.11:0.15,months=years*12,total=sipFV(monthly,months,rate),inv=monthly*months;
-    document.getElementById('mInvested').textContent='₹'+Math.round(inv).toLocaleString();
-    document.getElementById('mReturns').textContent='₹'+Math.round(total-inv).toLocaleString();
-    document.getElementById('mTotal').textContent='₹'+Math.round(total).toLocaleString();
-    ib.innerHTML=`<span class="ai-tag" style="background:rgba(224,87,87,0.1);border-color:rgba(224,87,87,0.2);color:#F08080">⚠ Offline</span> Formula-based estimates shown.`;
-    buildChart(monthly,years,rate);
+async function analyze() {
+  const monthly = parseInt(document.getElementById('budget').value), years = parseInt(document.getElementById('years').value), goal = document.getElementById('goal').value, risk = selectedRisk;
+  const btn = document.getElementById('analyzeBtn');
+  btn.classList.add('loading'); btn.textContent = 'AI is thinking...';
+  const ib = document.getElementById('insightBox');
+  ib.innerHTML = `<div class="ai-loading"><div class="ai-spinner"></div> Analyzing your profile...</div>`;
+  ['mInvested', 'mReturns', 'mTotal'].forEach(id => document.getElementById(id).textContent = '—');
+  const prompt = `You are a micro-investment advisor for Indian students. Respond ONLY with valid JSON, no markdown. Student: ₹${monthly}/month, ${risk} risk, goal:${goal}, ${years}yr. JSON:{"recommendation":"short name","type":"full type","annualReturnRate":0.07,"riskLevel":"low","insight":"2-3 beginner sentences","tip":"one action tip"} Rules: decimal rate; riskLevel low/medium/high; low→0.06-0.08; medium→0.09-0.12; high→0.12-0.16`;
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ model: 'claude-sonnet-4-20250514', max_tokens: 600, messages: [{ role: 'user', content: prompt }] }) });
+    const data = await res.json();
+    const r = JSON.parse(data.content.map(i => i.text || '').join('').replace(/```json|```/g, '').trim());
+    const rate = r.annualReturnRate || 0.07, months = years * 12, total = sipFV(monthly, months, rate), inv = monthly * months;
+    document.getElementById('recTitle').textContent = r.recommendation || 'SIP – Mutual Fund';
+    document.getElementById('recType').textContent = r.type || 'Systematic Investment Plan';
+    const badge = document.getElementById('riskBadge'), rm = { low: ['🟢 Low Risk', 'low'], medium: ['🟡 Medium Risk', 'med'], high: ['🔴 High Risk', 'high'] };
+    const [bt, bc] = rm[r.riskLevel] || rm['low'];
+    badge.textContent = bt; badge.className = 'rec-badge ' + bc;
+    document.getElementById('mInvested').textContent = '₹' + Math.round(inv).toLocaleString();
+    document.getElementById('mReturns').textContent = '₹' + Math.round(total - inv).toLocaleString();
+    document.getElementById('mTotal').textContent = '₹' + Math.round(total).toLocaleString();
+    ib.innerHTML = `<span class="ai-tag">✦ AI Analysis</span><strong style="color:var(--accent)">💡 Why this?</strong><br>${r.insight}<br><br><strong style="color:var(--accent2)">🚀 Next step:</strong> ${r.tip}`;
+    buildChart(monthly, years, rate);
+    chatContext = `${r.recommendation} for ₹${monthly}/month, ${risk} risk, goal:${goal}, ${years}yr. ${r.insight}`;
+  } catch (e) {
+    const rate = risk === 'low' ? 0.07 : risk === 'medium' ? 0.11 : 0.15, months = years * 12, total = sipFV(monthly, months, rate), inv = monthly * months;
+    document.getElementById('mInvested').textContent = '₹' + Math.round(inv).toLocaleString();
+    document.getElementById('mReturns').textContent = '₹' + Math.round(total - inv).toLocaleString();
+    document.getElementById('mTotal').textContent = '₹' + Math.round(total).toLocaleString();
+    ib.innerHTML = `<span class="ai-tag" style="background:rgba(224,87,87,0.1);border-color:rgba(224,87,87,0.2);color:#F08080">⚠ Offline</span> Formula-based estimates shown.`;
+    buildChart(monthly, years, rate);
   }
-  btn.classList.remove('loading');btn.textContent='Analyze My Investment →';
+  btn.classList.remove('loading'); btn.textContent = 'Analyze My Investment →';
 }
 
 /* ══ MARKET MOOD ══ */
-let moodLoaded=false;
-async function loadMood(force=false){
-  if(moodLoaded&&!force)return;moodLoaded=true;
-  const btn=document.getElementById('moodRefBtn');btn.textContent='…';btn.disabled=true;
-  document.getElementById('moodText').innerHTML=`<span style="color:var(--text3)">Fetching market mood...</span>`;
-  try{
-    const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:160,tools:[{type:'web_search_20250305',name:'web_search'}],messages:[{role:'user',content:'1-2 beginner-friendly sentences on Indian markets (Nifty/Sensex) today. Start emoji (📈/📉/😐), up/down/flat + one simple reason. One calm student tip. No jargon, no numbers.'}]})});
-    const data=await res.json();
-    document.getElementById('moodText').innerHTML=data.content.filter(b=>b.type==='text').map(b=>b.text).join('').trim()||'📈 Markets active today — consistency beats timing!';
-  }catch(e){document.getElementById('moodText').innerHTML='😐 Live data unavailable. <strong>Consistency beats timing</strong> — keep your SIP going!';}
-  btn.textContent='↻';btn.disabled=false;
+let moodLoaded = false;
+async function loadMood(force = false) {
+  if (moodLoaded && !force) return; moodLoaded = true;
+  const btn = document.getElementById('moodRefBtn'); btn.textContent = '…'; btn.disabled = true;
+  document.getElementById('moodText').innerHTML = `<span style="color:var(--text3)">Fetching market mood...</span>`;
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ model: 'claude-sonnet-4-20250514', max_tokens: 160, tools: [{ type: 'web_search_20250305', name: 'web_search' }], messages: [{ role: 'user', content: '1-2 beginner-friendly sentences on Indian markets (Nifty/Sensex) today. Start emoji (📈/📉/😐), up/down/flat + one simple reason. One calm student tip. No jargon, no numbers.' }] }) });
+    const data = await res.json();
+    document.getElementById('moodText').innerHTML = data.content.filter(b => b.type === 'text').map(b => b.text).join('').trim() || '📈 Markets active today — consistency beats timing!';
+  } catch (e) {
+    document.getElementById('moodText').innerHTML = '😐 Live data unavailable. <strong>Consistency beats timing</strong> — keep your SIP going!';
+  }
+  btn.textContent = '↻'; btn.disabled = false;
 }
 
-/* ══ BEHAVIOR ══ */
-function calcBehavior(){
-  const food=+document.getElementById('exp-food').value||0,mob=+document.getElementById('exp-mobile').value||0,ent=+document.getElementById('exp-ent').value||0,cof=+document.getElementById('exp-coffee').value||0,trans=+document.getElementById('exp-transport').value||0,misc=+document.getElementById('exp-misc').value||0;
-  const total=food+mob+ent+cof+trans+misc;if(!total)return;
-  const items=[{n:'Food & Snacks',v:food,e:'🍕'},{n:'Entertainment',v:ent,e:'🎮'},{n:'Coffee/Tea',v:cof,e:'☕'},{n:'Shopping',v:misc,e:'🛍️'}].sort((a,b)=>b.v-a.v);
-  const biggest=items[0],investable=Math.max(50,Math.round(total*0.3/50)*50),cutFrom=Math.round(biggest.v*0.3);
-  const gain3=Math.round(sipFV(investable,36,0.10)),gain5=Math.round(sipFV(investable,60,0.10));
-  const cats=[{n:'Food',v:food,e:'🍕'},{n:'Entertainment',v:ent,e:'🎮'},{n:'Coffee',v:cof,e:'☕'},{n:'Transport',v:trans,e:'🚌'},{n:'Mobile',v:mob,e:'📱'},{n:'Others',v:misc,e:'🛍️'}].filter(c=>c.v>0).sort((a,b)=>b.v-a.v);
-  const colors=['#E05757','#F5B942','#7C6EE6','#5BE0A8','#38C9C9','#9A99B0'];
-  const bars=cats.map((c,i)=>{const pct=Math.round(c.v/total*100);return`<div style="margin-bottom:0.5rem;"><div style="display:flex;justify-content:space-between;font-size:0.74rem;color:var(--text2);margin-bottom:3px;"><span>${c.e} ${c.n}</span><span>₹${c.v.toLocaleString()} (${pct}%)</span></div><div class="prog-track"><div class="prog-fill" style="width:${pct}%;background:${colors[i]};"></div></div></div>`;}).join('');
-  document.getElementById('behaviorResult').innerHTML=`<div class="insight-item bad"><div class="insight-lbl">⚡ Biggest Spend</div><div class="insight-txt">${biggest.e} <strong>₹${biggest.v.toLocaleString()}/month</strong> on ${biggest.n}</div><div class="insight-sub">Cutting 30% frees ₹${cutFrom.toLocaleString()}/month</div></div><div class="insight-item good"><div class="insight-lbl">💰 Investable</div><div class="insight-txt">Invest <strong>₹${investable.toLocaleString()}/month</strong> (30% of spending)</div><div class="insight-sub">→ 3 years: ₹${gain3.toLocaleString()} | 5 years: ₹${gain5.toLocaleString()} at 10%</div></div><div class="insight-item tip"><div class="insight-lbl">📊 Breakdown · Total ₹${total.toLocaleString()}/mo</div><div style="margin-top:0.6rem;">${bars}</div></div>`;
+/* ══════════════════════════════════════
+   BEHAVIOR INSIGHT (PAGE 3)
+══════════════════════════════════════ */
+function calcBehavior() {
+  const food = +document.getElementById('exp-food').value || 0, mob = +document.getElementById('exp-mobile').value || 0, ent = +document.getElementById('exp-ent').value || 0, cof = +document.getElementById('exp-coffee').value || 0, trans = +document.getElementById('exp-transport').value || 0, misc = +document.getElementById('exp-misc').value || 0;
+  const total = food + mob + ent + cof + trans + misc; if (!total) return;
+  const items = [{ n: 'Food & Snacks', v: food, e: '🍕' }, { n: 'Entertainment', v: ent, e: '🎮' }, { n: 'Coffee/Tea', v: cof, e: '☕' }, { n: 'Shopping', v: misc, e: '🛍️' }].sort((a, b) => b.v - a.v);
+  const biggest = items[0], investable = Math.max(50, Math.round(total * 0.3 / 50) * 50), cutFrom = Math.round(biggest.v * 0.3);
+  const gain3 = Math.round(sipFV(investable, 36, 0.10)), gain5 = Math.round(sipFV(investable, 60, 0.10));
+  const cats = [{ n: 'Food', v: food, e: '🍕' }, { n: 'Entertainment', v: ent, e: '🎮' }, { n: 'Coffee', v: cof, e: '☕' }, { n: 'Transport', v: trans, e: '🚌' }, { n: 'Mobile', v: mob, e: '📱' }, { n: 'Others', v: misc, e: '🛍️' }].filter(c => c.v > 0).sort((a, b) => b.v - a.v);
+  const colors = ['#E05757', '#F5B942', '#7C6EE6', '#5BE0A8', '#38C9C9', '#9A99B0'];
+  const bars = cats.map((c, i) => { const pct = Math.round(c.v / total * 100); return `<div style="margin-bottom:0.5rem;"><div style="display:flex;justify-content:space-between;font-size:0.74rem;color:var(--text2);margin-bottom:3px;"><span>${c.e} ${c.n}</span><span>₹${c.v.toLocaleString()} (${pct}%)</span></div><div class="prog-track"><div class="prog-fill" style="width:${pct}%;background:${colors[i]};"></div></div></div>`; }).join('');
+  document.getElementById('behaviorResult').innerHTML = `<div class="insight-item bad"><div class="insight-lbl">⚡ Biggest Spend</div><div class="insight-txt">${biggest.e} <strong>₹${biggest.v.toLocaleString()}/month</strong> on ${biggest.n}</div><div class="insight-sub">Cutting 30% frees ₹${cutFrom.toLocaleString()}/month</div></div><div class="insight-item good"><div class="insight-lbl">💰 Investable</div><div class="insight-txt">Invest <strong>₹${investable.toLocaleString()}/month</strong> (30% of spending)</div><div class="insight-sub">→ 3 years: ₹${gain3.toLocaleString()} | 5 years: ₹${gain5.toLocaleString()} at 10%</div></div><div class="insight-item tip"><div class="insight-lbl">📊 Breakdown · Total ₹${total.toLocaleString()}/mo</div><div style="margin-top:0.6rem;">${bars}</div></div>`;
 }
 
-/* ══ SIMULATOR ══ */
-let simMode='daily',simChart=null;
-const activeRisks={low:true,medium:true,high:true};
-document.getElementById('simAmt').addEventListener('input',function(){document.getElementById('simAmtVal').textContent='₹'+this.value;runSim();});
-document.getElementById('simYrs').addEventListener('input',function(){const y=parseInt(this.value);document.getElementById('simYrsVal').textContent=y+(y===1?' yr':' yrs');runSim();});
-function setMode(m){
-  simMode=m;document.getElementById('modeDaily').classList.toggle('active',m==='daily');document.getElementById('modeMonthly').classList.toggle('active',m==='monthly');
-  const d=m==='daily';document.getElementById('simAmtLbl').textContent=d?'Daily Amount':'Monthly Amount';document.getElementById('simMin').textContent=d?'₹10/day':'₹100/mo';document.getElementById('simMax').textContent=d?'₹500/day':'₹5000/mo';
-  const el=document.getElementById('simAmt');el.min=d?10:100;el.max=d?500:5000;el.step=d?10:100;el.value=d?50:500;document.getElementById('simAmtVal').textContent='₹'+el.value;runSim();
+/* ══════════════════════════════════════
+   SIMULATOR (PAGE 4)
+══════════════════════════════════════ */
+let simMode = 'daily', simChart = null;
+const activeRisks = { low: true, medium: true, high: true };
+document.getElementById('simAmt').addEventListener('input', function() { document.getElementById('simAmtVal').textContent = '₹' + this.value; runSim(); });
+document.getElementById('simYrs').addEventListener('input', function() { const y = parseInt(this.value); document.getElementById('simYrsVal').textContent = y + (y === 1 ? ' yr' : ' yrs'); runSim(); });
+function setMode(m) {
+  simMode = m;
+  document.getElementById('modeDaily').classList.toggle('active', m === 'daily');
+  document.getElementById('modeMonthly').classList.toggle('active', m === 'monthly');
+  const d = m === 'daily';
+  document.getElementById('simAmtLbl').textContent = d ? 'Daily Amount' : 'Monthly Amount';
+  document.getElementById('simMin').textContent = d ? '₹10/day' : '₹100/mo';
+  document.getElementById('simMax').textContent = d ? '₹500/day' : '₹5000/mo';
+  const el = document.getElementById('simAmt'); el.min = d ? 10 : 100; el.max = d ? 500 : 5000; el.step = d ? 10 : 100; el.value = d ? 50 : 500; document.getElementById('simAmtVal').textContent = '₹' + el.value; runSim();
 }
-function toggleRisk(r){activeRisks[r]=!activeRisks[r];document.getElementById('sc-'+r).classList.toggle('on',activeRisks[r]);runSim();}
-function runSim(){
-  const raw=parseInt(document.getElementById('simAmt').value)||50,monthly=simMode==='daily'?raw*30:raw;
-  const years=parseInt(document.getElementById('simYrs').value)||5,months=years*12;
-  const rates={low:0.07,medium:0.11,high:0.15},clrs={low:'#5BE0A8',medium:'#F5B942',high:'#E05757'};
-  const labels=[];for(let m=3;m<=months;m+=3)labels.push('M'+m);if(months%3!==0)labels.push('M'+months);
-  const datasets=[];let bestVal=0;
-  Object.entries(rates).forEach(([k,r])=>{
-    if(!activeRisks[k])return;
-    const data=labels.map(l=>Math.round(sipFV(monthly,parseInt(l.slice(1)),r)));
-    const last=data[data.length-1]||0;if(last>bestVal)bestVal=last;
-    datasets.push({label:k.charAt(0).toUpperCase()+k.slice(1),data,borderColor:clrs[k],backgroundColor:'transparent',fill:false,tension:0.4,pointRadius:0,borderWidth:2.2});
-    document.getElementById('sv-'+k).textContent='₹'+(last>=1000?(last/1000).toFixed(1)+'k':last);
+function toggleRisk(r) { activeRisks[r] = !activeRisks[r]; document.getElementById('sc-' + r).classList.toggle('on', activeRisks[r]); runSim(); }
+function runSim() {
+  const raw = parseInt(document.getElementById('simAmt').value) || 50, monthly = simMode === 'daily' ? raw * 30 : raw;
+  const years = parseInt(document.getElementById('simYrs').value) || 5, months = years * 12;
+  const rates = { low: 0.07, medium: 0.11, high: 0.15 }, clrs = { low: '#5BE0A8', medium: '#F5B942', high: '#E05757' };
+  const labels = []; for (let m = 3; m <= months; m += 3) labels.push('M' + m); if (months % 3 !== 0) labels.push('M' + months);
+  const datasets = []; let bestVal = 0;
+  Object.entries(rates).forEach(([k, r]) => {
+    if (!activeRisks[k]) return;
+    const data = labels.map(l => Math.round(sipFV(monthly, parseInt(l.slice(1)), r)));
+    const last = data[data.length - 1] || 0; if (last > bestVal) bestVal = last;
+    datasets.push({ label: k.charAt(0).toUpperCase() + k.slice(1), data, borderColor: clrs[k], backgroundColor: 'transparent', fill: false, tension: 0.4, pointRadius: 0, borderWidth: 2.2 });
+    document.getElementById('sv-' + k).textContent = '₹' + (last >= 1000 ? (last / 1000).toFixed(1) + 'k' : last);
   });
-  document.getElementById('simInvested').textContent='₹'+Math.round(monthly*months).toLocaleString();
-  document.getElementById('simBest').textContent='₹'+Math.round(bestVal).toLocaleString();
-  if(simChart)simChart.destroy();
-  simChart=new Chart(document.getElementById('simChart'),{type:'line',data:{labels,datasets},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:true,labels:{color:'#9A99B0',font:{size:11},boxWidth:12,padding:14}},tooltip:{backgroundColor:'#161620',titleColor:'#F0EFF8',bodyColor:'#9A99B0',borderColor:'rgba(255,255,255,0.07)',borderWidth:1,callbacks:{label:ctx=>` ₹${ctx.raw.toLocaleString()}`}}},scales:{x:{grid:{color:'rgba(255,255,255,0.03)'},ticks:{color:'#52516A',font:{size:10},maxTicksLimit:8}},y:{grid:{color:'rgba(255,255,255,0.03)'},ticks:{color:'#52516A',font:{size:10},callback:v=>'₹'+(v>=1000?(v/1000).toFixed(1)+'k':v)}}}}});
+  document.getElementById('simInvested').textContent = '₹' + Math.round(monthly * months).toLocaleString();
+  document.getElementById('simBest').textContent = '₹' + Math.round(bestVal).toLocaleString();
+  if (simChart) simChart.destroy();
+  simChart = new Chart(document.getElementById('simChart'), { type: 'line', data: { labels, datasets }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: true, labels: { color: '#9A99B0', font: { size: 11 }, boxWidth: 12, padding: 14 } }, tooltip: { backgroundColor: '#161620', titleColor: '#F0EFF8', bodyColor: '#9A99B0', borderColor: 'rgba(255,255,255,0.07)', borderWidth: 1, callbacks: { label: ctx => ` ₹${ctx.raw.toLocaleString()}` } } }, scales: { x: { grid: { color: 'rgba(255,255,255,0.03)' }, ticks: { color: '#52516A', font: { size: 10 }, maxTicksLimit: 8 } }, y: { grid: { color: 'rgba(255,255,255,0.03)' }, ticks: { color: '#52516A', font: { size: 10 }, callback: v => '₹' + (v >= 1000 ? (v / 1000).toFixed(1) + 'k' : v) } } } } });
 }
 
-/* ══ SAVINGS STREAK ══ */
-let streakRate=0.08;
-document.getElementById('streakAmt').addEventListener('input',function(){document.getElementById('streakAmtVal').textContent='₹'+this.value;buildStreak();});
-function setStreakRate(r,btn){streakRate=r;document.querySelectorAll('#sr-8,#sr-11,#sr-15').forEach(b=>b.classList.remove('active'));btn.classList.add('active');buildStreak();}
-function buildStreak(){
-  const monthly=parseInt(document.getElementById('streakAmt').value)||300;
-  const milestones=[{months:1,label:'30 Days',e:'🌱'},{months:3,label:'3 Months',e:'🌿'},{months:6,label:'6 Months',e:'🌳'},{months:12,label:'1 Year',e:'⭐'},{months:24,label:'2 Years',e:'🏅'},{months:36,label:'3 Years',e:'🏆'}];
-  const html=milestones.map((m,i)=>{
-    const val=Math.round(sipFV(monthly,m.months,streakRate)),inv=monthly*m.months,profit=val-inv,isLast=i===milestones.length-1;
-    return`<div class="milestone reached"><div class="milestone-line"><div class="milestone-dot reached">${m.e}</div>${!isLast?'<div class="milestone-connector"></div>':''}</div><div class="milestone-content"><div class="milestone-label">${m.label}</div><div class="milestone-val">₹${val.toLocaleString()}</div><div class="milestone-sub">Invested ₹${inv.toLocaleString()} · Earned ₹${profit.toLocaleString()}</div></div></div>`;
+/* ══════════════════════════════════════
+   SAVINGS STREAK (PAGE 5)
+══════════════════════════════════════ */
+let streakRate = 0.08;
+document.getElementById('streakAmt').addEventListener('input', function() { document.getElementById('streakAmtVal').textContent = '₹' + this.value; buildStreak(); });
+function setStreakRate(r, btn) { streakRate = r; document.querySelectorAll('#sr-8,#sr-11,#sr-15').forEach(b => b.classList.remove('active')); btn.classList.add('active'); buildStreak(); }
+function buildStreak() {
+  const monthly = parseInt(document.getElementById('streakAmt').value) || 300;
+  const milestones = [{ months: 1, label: '30 Days', e: '🌱' }, { months: 3, label: '3 Months', e: '🌿' }, { months: 6, label: '6 Months', e: '🌳' }, { months: 12, label: '1 Year', e: '⭐' }, { months: 24, label: '2 Years', e: '🏅' }, { months: 36, label: '3 Years', e: '🏆' }];
+  const html = milestones.map((m, i) => {
+    const val = Math.round(sipFV(monthly, m.months, streakRate)), inv = monthly * m.months, profit = val - inv, isLast = i === milestones.length - 1;
+    return `<div class="milestone reached"><div class="milestone-line"><div class="milestone-dot reached">${m.e}</div>${!isLast ? '<div class="milestone-connector"></div>' : ''}</div><div class="milestone-content"><div class="milestone-label">${m.label}</div><div class="milestone-val">₹${val.toLocaleString()}</div><div class="milestone-sub">Invested ₹${inv.toLocaleString()} · Earned ₹${profit.toLocaleString()}</div></div></div>`;
   }).join('');
-  document.getElementById('streakTimeline').innerHTML=html;
-  const final=Math.round(sipFV(monthly,36,streakRate));
-  document.getElementById('streakBadge').innerHTML=`<span class="streak-badge-icon">🏆</span><div class="streak-badge-title">3-Year Wealth Builder Badge</div><div class="streak-badge-sub">₹${monthly}/month × 3 years = <strong style="color:var(--accent2)">₹${final.toLocaleString()}</strong> at ${Math.round(streakRate*100)}% return</div><button class="share-btn" onclick="shareStreak(${monthly},${final})">📤 Share My Badge</button>`;
+  document.getElementById('streakTimeline').innerHTML = html;
+  const final = Math.round(sipFV(monthly, 36, streakRate));
+  document.getElementById('streakBadge').innerHTML = `<span class="streak-badge-icon">🏆</span><div class="streak-badge-title">3-Year Wealth Builder Badge</div><div class="streak-badge-sub">₹${monthly}/month × 3 years = <strong style="color:var(--accent2)">₹${final.toLocaleString()}</strong> at ${Math.round(streakRate * 100)}% return</div><button class="share-btn" onclick="shareStreak(${monthly},${final})">📤 Share My Badge</button>`;
 }
-function shareStreak(m,t){const text=`🏆 InvestIQ Badge!\n\nIf I invest ₹${m}/month for 3 years → ₹${t.toLocaleString()}!\n\nStart your journey 🚀`;if(navigator.share)navigator.share({title:'My InvestIQ Badge',text});else navigator.clipboard.writeText(text).then(()=>alert('Copied! Share it anywhere 🎉'));}
+function shareStreak(m, t) {
+  const text = `🏆 InvestIQ Badge!\n\nIf I invest ₹${m}/month for 3 years → ₹${t.toLocaleString()}!\n\nStart your journey 🚀`;
+  if (navigator.share) navigator.share({ title: 'My InvestIQ Badge', text });
+  else navigator.clipboard.writeText(text).then(() => alert('Copied! Share it anywhere 🎉'));
+}
 
-/* ══ SPIN THE WHEEL ══ */
-const CHALLENGES=[
-  {e:'☕',title:'Skip the Chai',sub:'Skip 3 chais this week → invest ₹75',color:'#F5B942'},
-  {e:'🍕',title:'Cook at Home',sub:'Cook instead of ordering → invest ₹100',color:'#E05757'},
-  {e:'📱',title:'Screen-Free Hour',sub:'1hr offline daily × 7 days → invest ₹50',color:'#7C6EE6'},
-  {e:'🚶',title:'Walk It Out',sub:'Walk instead of auto once → invest ₹30',color:'#5BE0A8'},
-  {e:'💧',title:'Bottle Challenge',sub:'Carry water bottle all week → invest ₹40',color:'#38C9C9'},
-  {e:'🎮',title:'Game Less, Save More',sub:'Reduce gaming 1hr/day → invest ₹60',color:'#9B8BF0'},
-  {e:'🛍️',title:'No Impulse Buy',sub:'Skip one impulse buy → invest ₹80',color:'#F5B942'},
-  {e:'📚',title:'Library Day',sub:'Use college library instead of café → invest ₹50',color:'#5BE0A8'},
+/* ══════════════════════════════════════
+   SPIN THE WHEEL (PAGE 6)
+══════════════════════════════════════ */
+const CHALLENGES = [
+  { e: '☕', title: 'Skip the Chai', sub: 'Skip 3 chais this week → invest ₹75', color: '#F5B942' },
+  { e: '🍕', title: 'Cook at Home', sub: 'Cook instead of ordering → invest ₹100', color: '#E05757' },
+  { e: '📱', title: 'Screen-Free Hour', sub: '1hr offline daily × 7 days → invest ₹50', color: '#7C6EE6' },
+  { e: '🚶', title: 'Walk It Out', sub: 'Walk instead of auto once → invest ₹30', color: '#5BE0A8' },
+  { e: '💧', title: 'Bottle Challenge', sub: 'Carry water bottle all week → invest ₹40', color: '#38C9C9' },
+  { e: '🎮', title: 'Game Less, Save More', sub: 'Reduce gaming 1hr/day → invest ₹60', color: '#9B8BF0' },
+  { e: '🛍️', title: 'No Impulse Buy', sub: 'Skip one impulse buy → invest ₹80', color: '#F5B942' },
+  { e: '📚', title: 'Library Day', sub: 'Use college library instead of café → invest ₹50', color: '#5BE0A8' },
 ];
-let spinning=false,spinHistory=[];
-function drawWheel(highlight=-1){
-  const canvas=document.getElementById('wheelCanvas');if(!canvas)return;
-  const ctx=canvas.getContext('2d'),cx=140,cy=140,r=136,arc=(2*Math.PI)/CHALLENGES.length;
-  CHALLENGES.forEach((c,i)=>{
-    ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,r,i*arc,(i+1)*arc);ctx.closePath();
-    ctx.fillStyle=i===highlight?c.color:(i%2===0?'#1a1a28':'#131320');
-    ctx.fill();ctx.strokeStyle='rgba(255,255,255,0.05)';ctx.lineWidth=1;ctx.stroke();
-    ctx.save();ctx.translate(cx,cy);ctx.rotate(i*arc+arc/2);ctx.textAlign='right';
-    ctx.fillStyle=i===highlight?'#fff':'rgba(255,255,255,0.75)';ctx.font=`bold 13px Syne,sans-serif`;
-    ctx.fillText(c.e,r-8,5);ctx.restore();
+let spinning = false, spinHistory = [];
+function drawWheel(highlight = -1) {
+  const canvas = document.getElementById('wheelCanvas'); if (!canvas) return;
+  const ctx = canvas.getContext('2d'), cx = 140, cy = 140, r = 136, arc = (2 * Math.PI) / CHALLENGES.length;
+  CHALLENGES.forEach((c, i) => {
+    ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, r, i * arc, (i + 1) * arc); ctx.closePath();
+    ctx.fillStyle = i === highlight ? c.color : (i % 2 === 0 ? '#1a1a28' : '#131320');
+    ctx.fill(); ctx.strokeStyle = 'rgba(255,255,255,0.05)'; ctx.lineWidth = 1; ctx.stroke();
+    ctx.save(); ctx.translate(cx, cy); ctx.rotate(i * arc + arc / 2); ctx.textAlign = 'right';
+    ctx.fillStyle = i === highlight ? '#fff' : 'rgba(255,255,255,0.75)'; ctx.font = `bold 13px Syne,sans-serif`;
+    ctx.fillText(c.e, r - 8, 5); ctx.restore();
   });
-  ctx.beginPath();ctx.arc(cx,cy,16,0,2*Math.PI);ctx.fillStyle='#08080f';ctx.fill();ctx.strokeStyle=highlight>=0?CHALLENGES[highlight].color:'rgba(124,110,230,0.8)';ctx.lineWidth=3;ctx.stroke();
+  ctx.beginPath(); ctx.arc(cx, cy, 16, 0, 2 * Math.PI); ctx.fillStyle = '#08080f'; ctx.fill();
+  ctx.strokeStyle = highlight >= 0 ? CHALLENGES[highlight].color : 'rgba(124,110,230,0.8)'; ctx.lineWidth = 3; ctx.stroke();
 }
-function spinWheel(){
-  if(spinning)return;spinning=true;
-  const btn=document.getElementById('spinBtn');btn.disabled=true;
-  document.getElementById('spinResult').innerHTML=`<div style="color:var(--text3);font-size:0.84rem;">Spinning...</div>`;
-  const winner=Math.floor(Math.random()*CHALLENGES.length);
-  const totalDeg=360*5+Math.random()*360;let elapsed=0;
-  const duration=3000,startTime=Date.now();
-  function frame(){
-    elapsed=Date.now()-startTime;const progress=Math.min(elapsed/duration,1);
-    const ease=1-Math.pow(1-progress,4),current=ease*totalDeg;
-    const canvas=document.getElementById('wheelCanvas');
-    const ctx=canvas.getContext('2d');ctx.clearRect(0,0,280,280);
-    ctx.save();ctx.translate(140,140);ctx.rotate(current*Math.PI/180);ctx.translate(-140,-140);
-    drawWheel(-1);ctx.restore();
-    if(progress<1){requestAnimationFrame(frame);}
-    else{
-      spinning=false;btn.disabled=false;
-      const ch=CHALLENGES[winner];
-      spinHistory.unshift(ch);if(spinHistory.length>4)spinHistory.pop();
-      document.getElementById('spinResult').innerHTML=`<span class="spin-result-emoji">${ch.e}</span><div class="spin-result-title">${ch.title}</div><div class="spin-result-sub">${ch.sub}</div>`;
-      const histBox=document.getElementById('spinHistBox');histBox.style.display='block';
-      document.getElementById('spinHistPills').innerHTML=spinHistory.map(h=>`<div class="spin-hist-pill">${h.e} ${h.title}</div>`).join('');
+function spinWheel() {
+  if (spinning) return; spinning = true;
+  const btn = document.getElementById('spinBtn'); btn.disabled = true;
+  document.getElementById('spinResult').innerHTML = `<div style="color:var(--text3);font-size:0.84rem;">Spinning...</div>`;
+  const winner = Math.floor(Math.random() * CHALLENGES.length);
+  const totalDeg = 360 * 5 + Math.random() * 360;
+  const duration = 3000, startTime = Date.now();
+  function frame() {
+    const elapsed = Date.now() - startTime; const progress = Math.min(elapsed / duration, 1);
+    const ease = 1 - Math.pow(1 - progress, 4), current = ease * totalDeg;
+    const canvas = document.getElementById('wheelCanvas');
+    const ctx = canvas.getContext('2d'); ctx.clearRect(0, 0, 280, 280);
+    ctx.save(); ctx.translate(140, 140); ctx.rotate(current * Math.PI / 180); ctx.translate(-140, -140);
+    drawWheel(-1); ctx.restore();
+    if (progress < 1) { requestAnimationFrame(frame); }
+    else {
+      spinning = false; btn.disabled = false;
+      const ch = CHALLENGES[winner];
+      spinHistory.unshift(ch); if (spinHistory.length > 4) spinHistory.pop();
+      document.getElementById('spinResult').innerHTML = `<span class="spin-result-emoji">${ch.e}</span><div class="spin-result-title">${ch.title}</div><div class="spin-result-sub">${ch.sub}</div>`;
+      const histBox = document.getElementById('spinHistBox'); histBox.style.display = 'block';
+      document.getElementById('spinHistPills').innerHTML = spinHistory.map(h => `<div class="spin-hist-pill">${h.e} ${h.title}</div>`).join('');
     }
   }
   requestAnimationFrame(frame);
 }
 
-/* ══ AI CHAT ══ */
-function appendMsg(role,text){const box=document.getElementById('chatMessages');const d=document.createElement('div');d.className=`msg ${role}`;d.innerHTML=`<div class="msg-av ${role}">${role==='ai'?'IQ':'You'}</div><div class="msg-bub">${text}</div>`;box.appendChild(d);box.scrollTop=box.scrollHeight;}
-function appendTyping(){const box=document.getElementById('chatMessages');const d=document.createElement('div');d.className='msg ai';d.id='typingInd';d.innerHTML=`<div class="msg-av ai">IQ</div><div class="msg-bub"><div class="chat-typing"><span></span><span></span><span></span></div></div>`;box.appendChild(d);box.scrollTop=box.scrollHeight;}
-function removeTyping(){const t=document.getElementById('typingInd');if(t)t.remove();}
-function sendQuick(btn){document.getElementById('chatInput').value=btn.textContent;sendChat();}
-async function sendChat(){
-  const input=document.getElementById('chatInput');const q=input.value.trim();if(!q)return;input.value='';
-  const sb=document.getElementById('chatSendBtn');sb.disabled=true;
-  appendMsg('user',q);appendTyping();
-  const sys=`You are InvestIQ, a friendly micro-investment advisor for Indian students.${chatContext?' Context: '+chatContext:''} Answer in 2-3 sentences. Simple language, no jargon. Warm and encouraging. Mention Groww/Zerodha if relevant. End with one motivating line.`;
-  try{
-    const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:300,system:sys,messages:[{role:'user',content:q}]})});
-    const data=await res.json();removeTyping();appendMsg('ai',data.content.map(b=>b.text||'').join('').trim()||'Great question! Keep learning — every rupee counts. 💚');
-  }catch(e){removeTyping();appendMsg('ai','Couldn\'t connect. Start small, stay consistent, don\'t panic! 💚');}
-  sb.disabled=false;document.getElementById('chatMessages').scrollTop=9999;
+/* ══════════════════════════════════════
+   AI CHAT (PAGE 7)
+══════════════════════════════════════ */
+function appendMsg(role, text) {
+  const box = document.getElementById('chatMessages'); const d = document.createElement('div'); d.className = `msg ${role}`;
+  d.innerHTML = `<div class="msg-av ${role}">${role === 'ai' ? 'IQ' : 'You'}</div><div class="msg-bub">${text}</div>`;
+  box.appendChild(d); box.scrollTop = box.scrollHeight;
+}
+function appendTyping() {
+  const box = document.getElementById('chatMessages'); const d = document.createElement('div'); d.className = 'msg ai'; d.id = 'typingInd';
+  d.innerHTML = `<div class="msg-av ai">IQ</div><div class="msg-bub"><div class="chat-typing"><span></span><span></span><span></span></div></div>`;
+  box.appendChild(d); box.scrollTop = box.scrollHeight;
+}
+function removeTyping() { const t = document.getElementById('typingInd'); if (t) t.remove(); }
+function sendQuick(btn) { document.getElementById('chatInput').value = btn.textContent; sendChat(); }
+async function sendChat() {
+  const input = document.getElementById('chatInput'); const q = input.value.trim(); if (!q) return; input.value = '';
+  const sb = document.getElementById('chatSendBtn'); sb.disabled = true;
+  appendMsg('user', q); appendTyping();
+  const sys = `You are InvestIQ, a friendly micro-investment advisor for Indian students.${chatContext ? ' Context: ' + chatContext : ''} Answer in 2-3 sentences. Simple language, no jargon. Warm and encouraging. Mention Groww/Zerodha if relevant. End with one motivating line.`;
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ model: 'claude-sonnet-4-20250514', max_tokens: 300, system: sys, messages: [{ role: 'user', content: q }] }) });
+    const data = await res.json(); removeTyping(); appendMsg('ai', data.content.map(b => b.text || '').join('').trim() || 'Great question! Keep learning — every rupee counts. 💚');
+  } catch (e) { removeTyping(); appendMsg('ai', "Couldn't connect. Start small, stay consistent, don't panic! 💚"); }
+  sb.disabled = false; document.getElementById('chatMessages').scrollTop = 9999;
 }
 
-/* ══ LEARN ══ */
-function toggleCard(card){const was=card.classList.contains('open');document.querySelectorAll('.learn-card').forEach(c=>c.classList.remove('open'));if(!was)card.classList.add('open');}
+/* ══ LEARN (PAGE 8) ══ */
+function toggleCard(card) {
+  const was = card.classList.contains('open');
+  document.querySelectorAll('.learn-card').forEach(c => c.classList.remove('open'));
+  if (!was) card.classList.add('open');
+}
 
-/* init */
+/* ══════════════════════════════════════
+   DAILY TRACKER — PAGE 9
+   
+   localStorage keys:
+     dt_amount   — daily investment amount (number)
+     dt_start    — start date string (YYYY-MM-DD)
+     dt_end      — end date string (YYYY-MM-DD)
+     dt_days     — JSON object {dateStr: 'success'|'missed'}
+     dt_streak   — {current, best} streak numbers
+══════════════════════════════════════ */
+
+/* State */
+let dtState = {
+  amount: 50,
+  startDate: '',
+  endDate: '',
+  days: {},       /* { 'YYYY-MM-DD': 'success' | 'missed' } */
+  currentStreak: 0,
+  bestStreak: 0,
+};
+let dtSelectedDate = null; /* Date currently shown in modal */
+
+/* --- Load from localStorage --- */
+function dtLoad() {
+  try {
+    const raw = localStorage.getItem('investiq_dt');
+    if (raw) {
+      const saved = JSON.parse(raw);
+      dtState.amount = saved.amount || 50;
+      dtState.startDate = saved.startDate || '';
+      dtState.endDate = saved.endDate || '';
+      dtState.days = saved.days || {};
+      dtState.currentStreak = saved.currentStreak || 0;
+      dtState.bestStreak = saved.bestStreak || 0;
+    }
+  } catch (e) {}
+}
+
+/* --- Save to localStorage --- */
+function dtSave() {
+  localStorage.setItem('investiq_dt', JSON.stringify({
+    amount: dtState.amount,
+    startDate: dtState.startDate,
+    endDate: dtState.endDate,
+    days: dtState.days,
+    currentStreak: dtState.currentStreak,
+    bestStreak: dtState.bestStreak,
+  }));
+}
+
+/* --- Date helpers --- */
+function dtParseDate(str) {
+  /* Parse YYYY-MM-DD as local date (avoid UTC offset issues) */
+  const [y, m, d] = str.split('-').map(Number);
+  return new Date(y, m - 1, d);
+}
+function dtFormatDate(dateObj) {
+  const y = dateObj.getFullYear(), m = String(dateObj.getMonth() + 1).padStart(2, '0'), d = String(dateObj.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+function dtFriendlyDate(str) {
+  const d = dtParseDate(str);
+  return d.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+}
+function dtIsToday(str) {
+  return str === dtFormatDate(new Date());
+}
+function dtIsFuture(str) {
+  const today = dtFormatDate(new Date());
+  return str > today;
+}
+
+/* --- Calculate streaks from day statuses --- */
+function dtCalcStreaks() {
+  if (!dtState.startDate || !dtState.endDate) return;
+  const start = dtParseDate(dtState.startDate);
+  const today = new Date();
+  const end = dtParseDate(dtState.endDate);
+  const cap = end < today ? end : today; /* don't count future days */
+
+  let cur = 0, best = 0, tempStreak = 0;
+
+  /* Walk from start to cap, counting consecutive successes */
+  const d = new Date(start);
+  while (d <= cap) {
+    const key = dtFormatDate(d);
+    const status = dtState.days[key];
+    if (status === 'success') {
+      tempStreak++;
+      if (tempStreak > best) best = tempStreak;
+    } else if (status === 'missed') {
+      tempStreak = 0;
+    }
+    /* If key has no status yet (future or unmarked today), treat as neutral */
+    d.setDate(d.getDate() + 1);
+  }
+  cur = tempStreak; /* Current streak = tail of the walk */
+
+  dtState.currentStreak = cur;
+  dtState.bestStreak = best;
+}
+
+/* --- Compute stats (money saved, progress) --- */
+function dtComputeStats() {
+  const successDays = Object.values(dtState.days).filter(v => v === 'success').length;
+  const moneySaved = successDays * dtState.amount;
+
+  let totalDays = 0;
+  let markedDays = 0;
+  if (dtState.startDate && dtState.endDate) {
+    const start = dtParseDate(dtState.startDate);
+    const end = dtParseDate(dtState.endDate);
+    const today = new Date();
+    const cap = end < today ? end : today;
+    const d = new Date(start);
+    while (d <= cap) {
+      totalDays++;
+      const key = dtFormatDate(d);
+      if (dtState.days[key]) markedDays++;
+      d.setDate(d.getDate() + 1);
+    }
+  }
+
+  return { successDays, moneySaved, totalDays, markedDays };
+}
+
+/* --- Get motivation message based on streak --- */
+function dtGetMotivation() {
+  const streak = dtState.currentStreak;
+  const missed = Object.values(dtState.days).filter(v => v === 'missed').length;
+
+  if (streak === 0 && missed === 0) return { icon: '✨', msg: 'Set your daily amount and date range, then save your plan to start tracking!' };
+  if (missed > 0 && streak === 0) return { icon: '😢', msg: "You broke your streak. Don't worry — every day is a fresh start! Click on a date to mark today." };
+  if (streak >= 30) return { icon: '👑', msg: '30+ Day Streak! You\'re an absolute MASTER. India\'s next great investor is right here! 🇮🇳' };
+  if (streak >= 7) return { icon: '🚀', msg: `${streak} Day Streak! You're on fire! Consistency like this is how real wealth is built. Keep going!` };
+  if (streak >= 5) return { icon: '🔥', msg: `${streak} Day Streak! Incredible momentum — you're building a habit that will change your life!` };
+  if (streak >= 3) return { icon: '🔥', msg: `${streak} Day Streak! Keep going — you're proving you have what it takes!` };
+  if (streak >= 1) return { icon: '⭐', msg: `${streak} Day Streak! Great start — each day you invest brings you closer to financial freedom!` };
+  return { icon: '💪', msg: 'Click on any past date to mark your investment status and start your streak!' };
+}
+
+/* --- Render motivation section, stats, badges --- */
+function dtRenderStats() {
+  dtCalcStreaks();
+  const stats = dtComputeStats();
+  const mot = dtGetMotivation();
+
+  /* Stats bar */
+  document.getElementById('dtCurStreak').textContent = dtState.currentStreak;
+  document.getElementById('dtBestStreak').textContent = dtState.bestStreak;
+  document.getElementById('dtMoneySaved').textContent = '₹' + stats.moneySaved.toLocaleString('en-IN');
+  const pct = stats.totalDays > 0 ? Math.round(stats.markedDays / stats.totalDays * 100) : 0;
+  document.getElementById('dtCompletePct').textContent = pct + '%';
+
+  /* Motivation message */
+  document.getElementById('dtMotivationText').textContent = mot.msg;
+  document.querySelector('#dtMotivation span:first-child').textContent = mot.icon;
+
+  /* Progress bar */
+  const allDays = dtState.startDate && dtState.endDate
+    ? Math.round((dtParseDate(dtState.endDate) - dtParseDate(dtState.startDate)) / 86400000) + 1
+    : 0;
+  const succDays = stats.successDays;
+  document.getElementById('dtProgFill').style.width = allDays > 0 ? (succDays / allDays * 100) + '%' : '0%';
+  document.getElementById('dtProgText').textContent = `${succDays} / ${allDays} days`;
+
+  /* Badges */
+  const s = dtState.bestStreak;
+  document.getElementById('badge-beginner').classList.toggle('earned', s >= 3);
+  document.getElementById('badge-consistent').classList.toggle('earned', s >= 7);
+  document.getElementById('badge-master').classList.toggle('earned', s >= 30);
+
+  /* Milestone confetti on badge unlocks */
+  const prevBest = parseInt(document.getElementById('dtBestStreak').dataset.prev || '0');
+  if (s >= 3 && prevBest < 3) dtFireConfetti();
+  if (s >= 7 && prevBest < 7) dtFireConfetti();
+  if (s >= 30 && prevBest < 30) dtFireConfetti();
+  document.getElementById('dtBestStreak').dataset.prev = s;
+}
+
+/* --- Build calendar HTML for a given month --- */
+function dtBuildMonthGrid(year, month, startStr, endStr) {
+  const today = dtFormatDate(new Date());
+  const firstDay = new Date(year, month, 1);
+  const lastDay = new Date(year, month + 1, 0);
+  const DAY_NAMES = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  const MONTH_NAMES = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+
+  let html = `<div class="cal-month-label">${MONTH_NAMES[month]} ${year} <span>${Object.values(dtState.days).filter(v=>v==='success').length} days on track</span></div>`;
+  html += `<div class="cal-header">` + DAY_NAMES.map(n => `<div class="cal-day-name">${n}</div>`).join('') + `</div>`;
+  html += `<div class="cal-grid">`;
+
+  /* Empty cells for days before month start */
+  for (let e = 0; e < firstDay.getDay(); e++) {
+    html += `<div class="cal-day cal-day-empty"></div>`;
+  }
+
+  /* Day cells */
+  for (let day = 1; day <= lastDay.getDate(); day++) {
+    const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+
+    /* Determine if this day is within the plan range */
+    const inRange = dateStr >= startStr && dateStr <= endStr;
+    if (!inRange) {
+      html += `<div class="cal-day cal-day-empty" style="opacity:0.15;cursor:default;">${day}</div>`;
+      continue;
+    }
+
+    const status = dtState.days[dateStr];
+    const isToday = dateStr === today;
+    const isFuture = dateStr > today;
+
+    let cls = 'cal-day';
+    if (isFuture) cls += ' cal-day-future';
+    else if (isToday) cls += ' cal-day-today';
+    if (status === 'success') cls += ' cal-day-success';
+    else if (status === 'missed') cls += ' cal-day-missed';
+
+    const clickable = !isFuture ? `onclick="dtOpenModal('${dateStr}')"` : '';
+    html += `<div class="${cls}" id="calday-${dateStr}" ${clickable} title="${dtFriendlyDate(dateStr)}">${day}</div>`;
+  }
+
+  html += `</div>`;
+  return html;
+}
+
+/* --- Render the full calendar between start and end dates --- */
+function dtRenderCalendar() {
+  const container = document.getElementById('dtCalendarContainer');
+  if (!dtState.startDate || !dtState.endDate) {
+    container.innerHTML = `<div style="color:var(--text3);font-size:0.84rem;padding:1rem 0;">Set your plan and click <strong style="color:var(--text2)">Save Plan</strong> to generate your calendar.</div>`;
+    return;
+  }
+
+  const start = dtParseDate(dtState.startDate);
+  const end = dtParseDate(dtState.endDate);
+
+  let html = '';
+  let cur = new Date(start.getFullYear(), start.getMonth(), 1);
+  const endMonth = new Date(end.getFullYear(), end.getMonth(), 1);
+
+  while (cur <= endMonth) {
+    html += `<div style="margin-bottom:1.6rem;">` + dtBuildMonthGrid(cur.getFullYear(), cur.getMonth(), dtState.startDate, dtState.endDate) + `</div>`;
+    cur.setMonth(cur.getMonth() + 1);
+  }
+
+  container.innerHTML = html;
+}
+
+/* --- Open the day modal --- */
+function dtOpenModal(dateStr) {
+  dtSelectedDate = dateStr;
+  document.getElementById('dtModalDate').textContent = dtFriendlyDate(dateStr);
+  document.getElementById('dtModalAmt').textContent = `₹${dtState.amount.toLocaleString('en-IN')} planned for today`;
+  document.getElementById('dtModalOverlay').classList.add('open');
+}
+
+/* --- Close modal on overlay click (not modal itself) --- */
+function dtCloseModal(e) {
+  if (e.target === document.getElementById('dtModalOverlay')) {
+    document.getElementById('dtModalOverlay').classList.remove('open');
+  }
+}
+
+/* --- Mark a day as success or missed --- */
+function dtMarkDay(status) {
+  if (!dtSelectedDate) return;
+  const prev = dtState.days[dtSelectedDate];
+  dtState.days[dtSelectedDate] = status;
+
+  /* Update the specific calendar cell */
+  const cell = document.getElementById('calday-' + dtSelectedDate);
+  if (cell) {
+    cell.classList.remove('cal-day-success', 'cal-day-missed', 'just-marked');
+    if (status === 'success') {
+      cell.classList.add('cal-day-success');
+      /* Trigger glow animation */
+      requestAnimationFrame(() => cell.classList.add('just-marked'));
+    } else {
+      cell.classList.add('cal-day-missed');
+    }
+  }
+
+  /* Recalc and update stats */
+  dtRenderStats();
+  dtSave();
+
+  /* Close modal */
+  document.getElementById('dtModalOverlay').classList.remove('open');
+}
+
+/* --- Save plan from UI inputs --- */
+function dtSavePlan() {
+  const amt = parseInt(document.getElementById('dtAmt').value) || 50;
+  const start = document.getElementById('dtStartDate').value;
+  const end = document.getElementById('dtEndDate').value;
+
+  if (!start || !end) {
+    dtShowToast('Please set a start and end date!');
+    return;
+  }
+  if (start > end) {
+    dtShowToast('Start date must be before end date!');
+    return;
+  }
+
+  dtState.amount = amt;
+  dtState.startDate = start;
+  dtState.endDate = end;
+  dtSave();
+  dtRenderCalendar();
+  dtRenderStats();
+  dtShowToast('Plan saved! Click on any date to mark your investment. 🎯');
+}
+
+/* --- Reset plan --- */
+function dtResetPlan() {
+  if (!confirm('Reset all tracker data? This cannot be undone.')) return;
+  dtState = { amount: 50, startDate: '', endDate: '', days: {}, currentStreak: 0, bestStreak: 0 };
+  localStorage.removeItem('investiq_dt');
+  dtInit();
+  dtShowToast('Tracker reset! Set a new plan to begin again. 🔄');
+}
+
+/* --- Show small toast notification --- */
+function dtShowToast(msg) {
+  const t = document.createElement('div');
+  t.style.cssText = `position:fixed;bottom:90px;left:50%;transform:translateX(-50%) translateY(0);background:var(--bg3);border:1px solid var(--border2);color:var(--text1);padding:0.55rem 1.1rem;border-radius:100px;font-size:0.82rem;z-index:999;white-space:nowrap;animation:fadeUp 0.3s ease both;`;
+  t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 3200);
+}
+
+/* --- Confetti animation on milestone --- */
+function dtFireConfetti() {
+  const colors = ['#7C6EE6', '#5BE0A8', '#F5B942', '#E05757', '#B5AEFF', '#38C9C9'];
+  for (let i = 0; i < 36; i++) {
+    const p = document.createElement('div');
+    p.className = 'confetti-piece';
+    p.style.left = Math.random() * 100 + 'vw';
+    p.style.top = '-20px';
+    p.style.background = colors[Math.floor(Math.random() * colors.length)];
+    p.style.animationDuration = (1.6 + Math.random() * 1.2) + 's';
+    p.style.animationDelay = (Math.random() * 0.5) + 's';
+    p.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+    document.body.appendChild(p);
+    setTimeout(() => p.remove(), 3000);
+  }
+}
+
+/* --- Main init for Daily Tracker page --- */
+function dtInit() {
+  dtLoad();
+
+  /* Set slider value */
+  document.getElementById('dtAmt').value = dtState.amount;
+  document.getElementById('dtAmtVal').textContent = '₹' + dtState.amount;
+
+  /* Set date inputs */
+  if (dtState.startDate) document.getElementById('dtStartDate').value = dtState.startDate;
+  if (dtState.endDate) document.getElementById('dtEndDate').value = dtState.endDate;
+
+  /* Render calendar and stats */
+  dtRenderCalendar();
+  dtRenderStats();
+}
+
+/* --- Wire up daily acamount slider --- */
+document.getElementById('dtAmt').addEventListener('input', function() {
+  dtState.amount = parseInt(this.value) || 50;
+  document.getElementById('dtAmtVal').textContent = '₹' + dtState.amount;
+});
+
+/* ══ Init ══ */
 runSim();
 buildStreak();
 </script>
